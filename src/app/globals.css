@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* KINETIC Core Palette */
+  --background: #0d0f0f;
+  --foreground: #f4f3f3;
+  --primary: #cafd00;
+  --surface: #121414;
+  --surface-high: #1d2020;
+
+  /* Sport Accents */
+  --cricket-gold: #d4af37;
+  --basketball-orange: #FF5F1F;
 }
 
 @theme inline {
+  /* Mapping CSS Variables to Tailwind Classes */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary);
+  --color-surface: var(--surface);
+  --color-surface-container-high: var(--surface-high);
+  --color-cricket-gold: var(--cricket-gold);
+  --color-basketball-orange: var(--basketball-orange);
+
+  /* Mapping Fonts */
+  --font-headline: "Lexend", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Space Grotesk", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base Styles */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom KINETIC Utility Classes */
+@layer utilities {
+  .metric-clip {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 20% 100%);
+  }
+
+  .kinetic-gradient {
+    background: linear-gradient(135deg, #cafd00 0%, #beee00 100%);
+  }
+
+  .vintage-border {
+    border: 1px solid rgba(212, 175, 55, 0.3);
+  }
+
+  .glass-header {
+    background: rgba(13, 15, 15, 0.6);
+    backdrop-filter: blur(20px);
+  }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+
+  /* The Kinetic Gradient */
+  .kinetic-gradient {
+    background: linear-gradient(135deg, #cafd00 0%, #beee00 100%);
+  }
+
+  /* The Asymmetric Metric Clip (Crucial for that 'Elite' look) */
+  .metric-clip {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 10% 100%);
+  }
+
+  /* Material Symbols Font Setup */
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
 }
